@@ -24,6 +24,7 @@
     "strictPropertyInitialization": false,
     "types": [
       "@types/express",
+      "@types/multer",
       "vitest/globals"
     ],
     "paths": {
