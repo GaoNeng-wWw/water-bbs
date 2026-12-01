@@ -10,5 +10,12 @@
   "TASK_SCHEDULE_ONCE": "一次性任务不可重复领取",
   "TASK_RESET_NEVER": "永不重置任务不可重复领取",
   "TASK_COOLDOWN_NOT_EXPIRED": "任务冷却期未过",
-  "UNKNOWN_SCHEDULE_KIND": "未知调度类型:"
+  "UNKNOWN_SCHEDULE_KIND": "未知调度类型:",
+  "ELECTION_EXISTS": "已存在进行中的选举",
+  "ELECTION_NOT_FOUND": "选举不存在",
+  "ELECTION_NOT_ACTIVE": "选举未在进行中",
+  "ELECTION_FINISHED": "选举已结束",
+  "ELECTION_ALREADY_ROLLED_BACK": "该选举已被回滚",
+  "NOMINATION_NOT_FOUND": "提名不存在",
+  "NOMINATION-ALREADY-CREATED": "该选举下已存在提名"
 }

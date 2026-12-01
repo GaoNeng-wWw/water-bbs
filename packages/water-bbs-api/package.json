@@ -27,6 +27,9 @@
     "seeder:run": "mikro-orm seeder:run"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1161.0",
+    "@aws-sdk/s3-presigned-post": "^3.1161.0",
+    "@aws-sdk/s3-request-presigner": "^3.1161.0",
     "@js-temporal/polyfill": "^0.5.1",
     "@liaoliaots/nestjs-redis": "^10.0.0",
     "@mikro-orm/cli": "^7.1.11",
@@ -77,6 +80,7 @@
     "@swc/core": "^1.15.46",
     "@types/ejs": "^3.1.5",
     "@types/express": "^5.0.6",
+    "@types/multer": "^2.3.0",
     "@types/node": "^24.0.0",
     "@types/supertest": "^7.0.0",
     "@vitest/coverage-v8": "^4.1.10",

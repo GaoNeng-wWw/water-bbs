@@ -13,6 +13,8 @@ type ICursorPagination<T> = {
   items: Loaded<T, never, never, never>[];
   nextCursor?: string | null;
   prevCursor?: string | null;
+  hasNext?: boolean;
+  hasPrev?: boolean;
   total: number;
 };
 
@@ -36,6 +38,10 @@ export class CursorPagination<T> {
   prevCursor?: string | null;
   @ApiProperty({ description: '总数', type: Number })
   total: number;
+  @ApiProperty({ description: '是否有下一页', type: Boolean })
+  hasNext?: boolean;
+  @ApiProperty({ description: '是否有上一页', type: Boolean })
+  hasPrev?: boolean;
   constructor(props: ICursorPagination<T>) {
     Object.assign(this, props);
   }
