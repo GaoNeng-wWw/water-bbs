@@ -89,9 +89,14 @@ export class InfraError extends Error implements ErrorShape {
   public readonly args?: Record<string, any>;
   public readonly details?: Record<string, any>;
   public readonly cause?: Error;
-  constructor(props: Omit<ErrorProps, 'status'> & { status?: HttpStatus }) {
-    super(props.key, { cause: props.cause });
-    this.key = props.key;
+  constructor(
+    props: Omit<ErrorProps, 'status' | 'key'> & {
+      status?: HttpStatus;
+      key?: I18nPath;
+    },
+  ) {
+    super(props.key || 'exception.INTERNAL_ERROR', { cause: props.cause });
+    this.key = props.key || 'exception.INTERNAL_ERROR';
     this.status = props.status || HttpStatus.INTERNAL_SERVER_ERROR;
     this.args = props.args;
     this.details = props.details;

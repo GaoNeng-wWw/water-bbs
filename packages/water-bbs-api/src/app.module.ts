@@ -24,6 +24,8 @@ import { ProposalModule as ProposalCRUD } from './proposal/proposal.module';
 import { CommentModule } from './comment/comment.module';
 import { BdModule } from './bd/bd.module';
 import { TaskModule } from './task/task.module';
+import { ElectionModule } from './election/election.module';
+import { ElectionSchedulerModule } from './election/election-scheduler.module';
 
 @Module({
   imports: [
@@ -66,6 +68,8 @@ import { TaskModule } from './task/task.module';
     CommentModule,
     BdModule,
     TaskModule,
+    ElectionModule,
+    ElectionSchedulerModule,
   ],
   providers: [
     {

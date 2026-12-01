@@ -18,6 +18,12 @@ import {
   Wallet,
 } from './libs/gamification/src';
 import { CommentReply, Comment } from './src/comment';
+import {
+  Election,
+  ElectionRollback,
+  Nomination,
+  NominationBallot,
+} from './src/election/domain';
 
 export default defineConfig({
   host: process.env.DB_HOST ?? database.host,
@@ -45,6 +51,10 @@ export default defineConfig({
     TaskDefinition,
     UserTask,
     UserTaskProgress,
+    Election,
+    ElectionRollback,
+    Nomination,
+    NominationBallot,
   ],
   extensions: [SeedManager, Migrator],
   allowGlobalContext: true,
