@@ -1,8 +1,18 @@
 import { ApplicationError } from '@app/shared';
-import { Command, CommandHandler, ICommandHandler } from '@nestjs/cqrs';
+import {
+  Command,
+  CommandHandler,
+  EventBus,
+  ICommandHandler,
+} from '@nestjs/cqrs';
 import { err, ok, Result } from 'neverthrow';
 import { EntityManager } from '@mikro-orm/core';
-import { Election, ElectionID, ElectionStatus } from '../../domain';
+import {
+  Election,
+  ElectionFinished,
+  ElectionID,
+  ElectionStatus,
+} from '../../domain';
 import { ElectionNotActive, ElectionNotFound } from '../errors';
 
 export class FinishElection extends Command<Result<void, ApplicationError>> {
@@ -13,7 +23,10 @@ export class FinishElection extends Command<Result<void, ApplicationError>> {
 
 @CommandHandler(FinishElection)
 export class FinishElectionSrv implements ICommandHandler<FinishElection> {
-  constructor(private readonly em: EntityManager) {}
+  constructor(
+    private readonly em: EntityManager,
+    private readonly eventBus: EventBus,
+  ) {}
   async execute(
     command: FinishElection,
   ): Promise<Result<void, ApplicationError>> {
@@ -31,6 +44,7 @@ export class FinishElectionSrv implements ICommandHandler<FinishElection> {
     }
     this.em.persist(election);
     await this.em.flush();
+    await this.eventBus.publish(new ElectionFinished(command.electionID));
     return ok();
   }
 }

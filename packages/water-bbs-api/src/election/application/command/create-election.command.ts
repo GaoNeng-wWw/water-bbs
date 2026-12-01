@@ -1,9 +1,15 @@
 import { ApplicationError } from '@app/shared';
-import { Command, CommandHandler, ICommandHandler } from '@nestjs/cqrs';
+import {
+  Command,
+  CommandHandler,
+  EventBus,
+  ICommandHandler,
+} from '@nestjs/cqrs';
 import { err, ok, Result } from 'neverthrow';
 import {
   createElectionID,
   Election,
+  ElectionCreated,
   ElectionID,
   ElectionRollback,
   ElectionStatus,
@@ -23,7 +29,10 @@ export class CreateElection extends Command<
 
 @CommandHandler(CreateElection)
 export class CreateElectionSrv implements ICommandHandler<CreateElection> {
-  constructor(private readonly em: EntityManager) {}
+  constructor(
+    private readonly em: EntityManager,
+    private readonly eventBus: EventBus,
+  ) {}
   async execute(
     command: CreateElection,
   ): Promise<Result<ElectionID, ApplicationError>> {
@@ -61,6 +70,9 @@ export class CreateElectionSrv implements ICommandHandler<CreateElection> {
       }),
     );
     await this.em.flush();
+    await this.eventBus.publish(
+      new ElectionCreated(election.id, election.nominationEndAt),
+    );
     return ok(election.id);
   }
 }

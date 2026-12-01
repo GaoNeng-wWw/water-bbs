@@ -1,11 +1,11 @@
 import { EventsHandler, IEventHandler } from '@nestjs/cqrs';
-import { Nomination, NominationVotedEvent } from '../../domain';
+import { Nomination, NominationVoted } from '../../domain';
 import { EntityManager, raw } from '@mikro-orm/core';
 
-@EventsHandler(NominationVotedEvent)
-export class NominationVotedEventHandler implements IEventHandler<NominationVotedEvent> {
+@EventsHandler(NominationVoted)
+export class NominationVotedEventHandler implements IEventHandler<NominationVoted> {
   constructor(private readonly em: EntityManager) {}
-  handle(event: NominationVotedEvent) {
+  handle(event: NominationVoted) {
     const { nominationID } = event;
     this.em.nativeUpdate(
       Nomination,

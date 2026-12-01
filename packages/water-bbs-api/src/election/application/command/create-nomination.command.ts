@@ -1,7 +1,18 @@
 import { ApplicationError, InfraError } from '@app/shared';
-import { Command, CommandHandler, ICommandHandler } from '@nestjs/cqrs';
+import {
+  Command,
+  CommandHandler,
+  EventBus,
+  ICommandHandler,
+} from '@nestjs/cqrs';
 import { err, ok, Result } from 'neverthrow';
-import { Election, ElectionID, Nomination, NominationID } from '../../domain';
+import {
+  Election,
+  ElectionID,
+  Nomination,
+  NominationCreated,
+  NominationID,
+} from '../../domain';
 import { AccountId } from 'src/auth';
 import {
   EntityManager,
@@ -23,7 +34,10 @@ export class CreateNomination extends Command<
 
 @CommandHandler(CreateNomination)
 export class CreateNominationSrv implements ICommandHandler<CreateNomination> {
-  constructor(private readonly em: EntityManager) {}
+  constructor(
+    private readonly em: EntityManager,
+    private readonly eventBus: EventBus,
+  ) {}
   async execute({
     electionID,
     accountID,
@@ -48,6 +62,9 @@ export class CreateNominationSrv implements ICommandHandler<CreateNomination> {
     this.em.persist(nomination);
     try {
       await this.em.flush();
+      await this.eventBus.publish(
+        new NominationCreated(nomination.id, electionID, accountID),
+      );
     } catch (e) {
       if (e instanceof UniqueConstraintViolationException) {
         return err(new NominationAlreadyCreatedError());

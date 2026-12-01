@@ -12,7 +12,7 @@ import {
   Nomination,
   NominationBallot,
   NominationID,
-  NominationVotedEvent,
+  NominationVoted,
   VoteID,
 } from '../../domain';
 import {
@@ -67,7 +67,7 @@ export class NominationVoteSrv implements ICommandHandler<NominationVote> {
     this.em.persist(vote);
     try {
       await this.em.flush();
-      await this.eventBus.publish(new NominationVotedEvent(nominationID));
+      await this.eventBus.publish(new NominationVoted(nominationID));
     } catch (e) {
       if (e instanceof UniqueConstraintViolationException) {
         return err(new ElectionNotActive());
